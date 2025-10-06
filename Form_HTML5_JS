@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation - JS + HTML5</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    form { width: 300px; margin: auto; }
+    input { width: 100%; margin: 8px 0; padding: 8px; }
+    .error { color: red; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<h2>Registration Form (HTML5 + JavaScript)</h2>
+<form id="myForm">
+  <input type="text" id="name" name="name" placeholder="Enter Name" required minlength="3">
+  
+  <input type="email" id="email" name="email" placeholder="Enter Email" required>
+  
+  <input type="password" id="password" name="password" placeholder="Enter Password" required minlength="6">
+  
+  <input type="submit" value="Register">
+  <p class="error" id="errorMsg"></p>
+</form>
+
+<script>
+  document.getElementById("myForm").addEventListener("submit", function(e) {
+    let name = document.getElementById("name").value.trim();
+    let password = document.getElementById("password").value;
+    let errorMsg = document.getElementById("errorMsg");
+    
+    errorMsg.textContent = ""; // Clear old errors
+    
+    if (name.length < 3) {
+      errorMsg.textContent = "Name must be at least 3 characters.";
+      e.preventDefault();
+    } else if (password.length < 6) {
+      errorMsg.textContent = "Password must be at least 6 characters.";
+      e.preventDefault();
+    }
+  });
+</script>
+
+</body>
+</html>
