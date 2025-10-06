@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation - jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    form { width: 300px; margin: auto; }
+    input { width: 100%; margin: 8px 0; padding: 8px; }
+    .error { color: red; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<h2>Login Form (jQuery + JavaScript)</h2>
+<form id="loginForm">
+  <input type="text" id="username" name="username" placeholder="Enter Username">
+  
+  <input type="password" id="password" name="password" placeholder="Enter Password">
+  
+  <input type="submit" value="Login">
+  <p class="error" id="errorMsg"></p>
+</form>
+
+<script>
+$(document).ready(function(){
+  $("#loginForm").submit(function(e){
+    let username = $("#username").val().trim();
+    let password = $("#password").val();
+    let errorMsg = $("#errorMsg");
+    
+    errorMsg.text(""); // Clear old errors
+    
+    if(username === ""){
+      errorMsg.text("Username is required.");
+      e.preventDefault();
+    } else if(password.length < 6){
+      errorMsg.text("Password must be at least 6 characters.");
+      e.preventDefault();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
